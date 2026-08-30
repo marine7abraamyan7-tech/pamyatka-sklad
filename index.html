@@ -1,0 +1,701 @@
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Памятка склада DZEN</title>
+
+<style>
+  :root{
+    --ground:#ECEAE7;
+    --card:#F7F6F4;
+    --ink:#2B2620;
+    --ink-soft:#6B635A;
+    --line:#D6D1CA;
+    --stop-bg:#F4E4DF;
+    --stop-ink:#8E3320;
+    --ok:#3E7A48;
+    --ok-bg:#E2E8DF;
+    --shadow:0 1px 0 rgba(43,38,32,.06), 0 8px 24px -18px rgba(43,38,32,.5);
+    /* экраны кабинета — всегда светлые, как настоящий экран */
+    --wb:#8C24E0;
+    --scr-bg:#FFFFFF;
+    --scr-alt:#F5F4F7;
+    --scr-ink:#161616;
+    --scr-soft:#8A8A8E;
+    --scr-line:#E6E5EA;
+    --mark:#D4361F;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#191714; --card:#221F1B; --ink:#F0EDE8; --ink-soft:#A79E93;
+      --line:#3A352F; --stop-bg:#3A231C; --stop-ink:#F0A48F;
+      --ok:#9DC0A0; --ok-bg:#25301F;
+      --shadow:0 8px 24px -18px #000;
+      --mark:#FF6A4D;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#191714; --card:#221F1B; --ink:#F0EDE8; --ink-soft:#A79E93;
+    --line:#3A352F; --stop-bg:#3A231C; --stop-ink:#F0A48F;
+    --ok:#9DC0A0; --ok-bg:#25301F;
+    --shadow:0 8px 24px -18px #000;
+    --mark:#FF6A4D;
+  }
+
+  *{box-sizing:border-box}
+
+  body{
+    background:var(--ground); color:var(--ink);
+    font-family:"Golos Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:19px; line-height:1.5; margin:0; padding:0 0 6.5rem;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:33rem;margin:0 auto;padding:0 1.15rem}
+
+  /* ── шапка ─────────────────────────────── */
+  header{
+    position:sticky;top:0;z-index:10;background:var(--ground);
+    border-bottom:1px solid var(--line);padding:.85rem 0 .7rem;
+  }
+  .head-row{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+  .brand{
+    font-family:"Oswald","PT Sans Narrow","Arial Narrow",Impact,sans-serif;font-weight:600;
+    letter-spacing:.14em;text-transform:uppercase;font-size:.82rem;color:var(--ink-soft);
+  }
+  .counter{
+    font-family:"Oswald","PT Sans Narrow","Arial Narrow",Impact,sans-serif;font-size:.95rem;
+    letter-spacing:.06em;color:var(--ink-soft);font-variant-numeric:tabular-nums;
+  }
+  .bar{display:flex;gap:3px;margin-top:.6rem}
+  .bar i{flex:1;height:5px;border-radius:2px;background:var(--line);transition:background .2s ease}
+  .bar i.done{background:var(--ink)}
+
+  /* ── шаг ───────────────────────────────── */
+  main{padding-top:1.6rem}
+  .step{display:none}
+  .step.on{display:block;animation:in .18s ease-out}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.step.on{animation:none}}
+
+  .num{
+    font-family:"Oswald","PT Sans Narrow","Arial Narrow",Impact,sans-serif;font-size:4.4rem;line-height:.82;
+    font-weight:600;color:var(--ink);opacity:.16;
+    font-variant-numeric:tabular-nums;margin-bottom:.35rem;
+  }
+  h1{
+    font-family:"Oswald","PT Sans Narrow","Arial Narrow",Impact,sans-serif;font-weight:600;font-size:2.1rem;
+    line-height:1.1;text-transform:uppercase;text-wrap:balance;margin:0 0 1rem;
+  }
+  .step p{margin:0 0 .9rem;font-size:1.16rem}
+  .step p.lead{font-size:1.3rem;font-weight:500;line-height:1.42}
+  .step b{font-weight:700}
+
+  ul.plain{list-style:none;margin:0 0 1rem;padding:0;display:flex;flex-direction:column;gap:.6rem}
+  ul.plain li{position:relative;padding-left:1.7rem;font-size:1.16rem}
+  ul.plain li::before{
+    content:"";position:absolute;left:0;top:.55em;width:.55rem;height:.55rem;
+    border-radius:50%;background:var(--ink);opacity:.35;
+  }
+
+  .stop{
+    background:var(--stop-bg);color:var(--stop-ink);border-radius:10px;
+    padding:.9rem 1rem;margin:0 0 1rem;display:flex;gap:.7rem;align-items:flex-start;
+  }
+  .stop .w{
+    font-family:"Oswald","PT Sans Narrow","Arial Narrow",Impact,sans-serif;text-transform:uppercase;
+    letter-spacing:.1em;font-size:.8rem;padding-top:.22em;flex:0 0 auto;font-weight:600;
+  }
+  .stop p{margin:0;font-size:1.08rem;line-height:1.4;color:var(--stop-ink)}
+  .fill{border-bottom:2px dotted var(--ink-soft);color:var(--ink-soft)}
+
+  /* ── экран кабинета ────────────────────── */
+  .screen{
+    background:var(--scr-bg);color:var(--scr-ink);
+    border:1px solid var(--scr-line);border-radius:12px;
+    overflow:hidden;margin:0 0 .55rem;box-shadow:var(--shadow);
+    font-size:.86rem;line-height:1.35;
+  }
+  .screen-cap{
+    font-size:.95rem;color:var(--ink-soft);margin:0 0 1.3rem;
+    display:flex;gap:.45rem;align-items:baseline;
+  }
+  .screen-cap b{color:var(--ink)}
+
+  .wbtop{
+    display:flex;align-items:center;gap:.9rem;padding:.6rem .8rem;
+    border-bottom:1px solid var(--scr-line);
+  }
+  .wblogo{font-weight:700;font-size:.82rem;color:#000}
+  .wblogo span{color:var(--wb)}
+  .wbnav{display:flex;gap:.75rem;color:#161616;font-size:.76rem;overflow:hidden}
+  .wbnav i{font-style:normal;white-space:nowrap}
+  .wbnav i.act{background:var(--scr-alt);border-radius:6px;padding:.15rem .4rem;margin:-.15rem -.4rem}
+
+  .scr-body{padding:.85rem .8rem}
+  .scr-h{font-weight:700;font-size:1.02rem;margin:0 0 .5rem}
+  .scr-sub{color:var(--scr-soft);font-size:.78rem;margin:0 0 .5rem}
+
+  .url{
+    display:flex;align-items:center;gap:.5rem;background:var(--scr-alt);
+    border-radius:999px;padding:.45rem .8rem;margin:.7rem .8rem;
+    font-size:.86rem;color:var(--scr-ink);
+  }
+  .url svg{flex:0 0 auto;color:var(--scr-soft)}
+
+  .tabs{display:flex;gap:.15rem;flex-wrap:wrap}
+  .tabs em{
+    font-style:normal;padding:.35rem .55rem;border-radius:7px;
+    color:var(--scr-soft);font-size:.82rem;display:flex;gap:.3rem;align-items:center;
+  }
+  .tabs em u{text-decoration:none;background:var(--scr-alt);border-radius:5px;padding:0 .28rem;font-size:.72rem}
+
+  .btnrow{display:flex;gap:.35rem;flex-wrap:wrap}
+  .wbtn{
+    border:1px solid var(--scr-line);border-radius:8px;padding:.4rem .6rem;
+    font-size:.8rem;white-space:nowrap;background:var(--scr-bg);
+  }
+  .wbtn.solid{background:var(--wb);color:#fff;border-color:var(--wb);font-weight:600}
+
+  /* подсветка того, что нажимать */
+  .hit{
+    position:relative;outline:2.5px solid var(--mark);outline-offset:2px;
+    border-radius:8px;
+  }
+  .hit::after{
+    content:attr(data-tip);position:absolute;left:0;top:calc(100% + .5rem);
+    background:var(--mark);color:#fff;font-size:.72rem;font-weight:700;
+    padding:.2rem .45rem;border-radius:5px;white-space:nowrap;
+    font-family:"Golos Text",sans-serif;
+  }
+  .hit-room{margin-bottom:2.1rem}
+
+  .tile{
+    border:1px solid var(--scr-line);border-radius:9px;padding:.55rem .65rem;
+    display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-size:.86rem;
+  }
+  .tile u{text-decoration:none;color:var(--scr-soft);background:var(--scr-alt);border-radius:5px;padding:0 .3rem;font-size:.75rem}
+
+  .row{
+    display:flex;justify-content:space-between;align-items:center;gap:.6rem;
+    border-top:1px solid var(--scr-line);padding:.55rem 0;
+  }
+  .row:first-child{border-top:none}
+  .row .t{font-weight:600}
+  .row .s{color:var(--scr-soft);font-size:.76rem}
+  .chip{background:#EEE9FB;color:var(--wb);border-radius:6px;padding:.1rem .4rem;font-size:.72rem;white-space:nowrap}
+  .arrow{
+    border:1px solid var(--scr-line);border-radius:7px;width:1.7rem;height:1.7rem;
+    display:grid;place-items:center;flex:0 0 auto;
+  }
+  .menu{
+    border:1px solid var(--scr-line);border-radius:9px;box-shadow:var(--shadow);
+    margin-top:.4rem;width:max-content;background:var(--scr-bg);
+  }
+  .menu div{padding:.42rem .7rem;font-size:.84rem}
+  .menu div+div{border-top:1px solid var(--scr-line)}
+
+  .kiz{width:100%;border-collapse:collapse;font-size:.78rem}
+  .kiz th{
+    text-align:left;color:var(--scr-soft);font-weight:400;
+    padding:0 .4rem .35rem 0;border-bottom:1px solid var(--scr-line);
+  }
+  .kiz td{padding:.5rem .4rem .5rem 0;border-bottom:1px solid var(--scr-line);vertical-align:middle}
+  .kiz .art{color:var(--scr-soft);font-size:.72rem}
+  .field{
+    border:1px solid var(--scr-line);border-radius:6px;height:1.6rem;min-width:5rem;
+    display:flex;align-items:center;padding:0 .4rem;color:var(--scr-soft);font-size:.72rem;
+  }
+  .field.green{border-color:#3E7A48;background:#EAF3EB;color:#3E7A48;font-weight:600}
+  .head-save{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem}
+
+  /* ── кнопки ────────────────────────────── */
+  .actions{
+    position:fixed;left:0;right:0;bottom:0;
+    background:linear-gradient(to top, var(--ground) 62%, transparent);
+    padding:1.4rem 0 1.05rem;
+  }
+  .actions .wrap{display:flex;gap:.6rem;align-items:stretch}
+  button{
+    font-family:"Golos Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:1.18rem;
+    font-weight:600;border-radius:12px;cursor:pointer;border:1px solid var(--ink);
+    padding:1rem 1.2rem;transition:transform .08s ease;
+  }
+  button:active{transform:translateY(1px)}
+  button:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+  .next{flex:1;background:var(--ink);color:var(--ground)}
+  .back{background:transparent;color:var(--ink);border-color:var(--line);flex:0 0 auto;padding:1rem}
+  .back svg{display:block}
+
+  /* ── финал ─────────────────────────────── */
+  .final .tick{
+    width:3.2rem;height:3.2rem;border-radius:50%;background:var(--ok-bg);color:var(--ok);
+    display:grid;place-items:center;margin-bottom:1rem;
+  }
+  .call{
+    margin-top:1.6rem;border:1px solid var(--line);border-radius:12px;
+    background:var(--card);padding:1rem 1.1rem;box-shadow:var(--shadow);
+  }
+  .call .lbl{
+    font-family:"Oswald","PT Sans Narrow","Arial Narrow",Impact,sans-serif;text-transform:uppercase;
+    letter-spacing:.12em;font-size:.78rem;color:var(--ink-soft);margin-bottom:.35rem;
+  }
+  .call .who{font-size:1.15rem;font-weight:600}
+  .call .num2{font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums}
+
+  .toc-btn{
+    display:block;width:100%;margin-top:2.2rem;background:transparent;
+    border:1px solid var(--line);color:var(--ink-soft);font-size:1rem;font-weight:500;padding:.8rem;
+  }
+  dialog{
+    border:none;border-radius:14px;padding:0;max-width:31rem;width:calc(100% - 2rem);
+    background:var(--card);color:var(--ink);box-shadow:var(--shadow);
+  }
+  dialog::backdrop{background:rgba(20,17,14,.55)}
+  .toc{padding:1.3rem 1.2rem 1.1rem}
+  .toc h2{
+    font-family:"Oswald","PT Sans Narrow","Arial Narrow",Impact,sans-serif;text-transform:uppercase;
+    font-size:1.1rem;letter-spacing:.08em;margin:0 0 .9rem;font-weight:600;
+  }
+  .toc ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.15rem}
+  .toc li button{
+    width:100%;text-align:left;background:transparent;border:none;padding:.62rem .4rem;
+    font-size:1.05rem;font-weight:500;color:var(--ink);border-radius:8px;display:flex;gap:.7rem;
+  }
+  .toc li button:hover{background:var(--ground)}
+  .toc li button span{
+    font-family:"Oswald","PT Sans Narrow","Arial Narrow",Impact,sans-serif;color:var(--ink-soft);
+    font-variant-numeric:tabular-nums;flex:0 0 1.3rem;
+  }
+  .toc .close{width:100%;margin-top:.9rem;background:var(--ink);color:var(--ground);border-color:var(--ink);font-size:1rem;padding:.75rem}
+</style>
+
+<header>
+  <div class="wrap">
+    <div class="head-row">
+      <div class="brand">DZEN · склад</div>
+      <div class="counter" id="counter">Шаг 1 из 15</div>
+    </div>
+    <div class="bar" id="bar"></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 1 -->
+  <section class="step on">
+    <div class="num">1</div>
+    <h1>Зайди в кабинет</h1>
+    <p class="lead">Открой сайт <b>«ВБ Партнёры»</b> и войди.</p>
+    <div class="screen">
+      <div class="url">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        seller.wildberries.ru
+      </div>
+      <div class="wbtop">
+        <div class="wblogo">wb <span>partners</span></div>
+        <div class="wbnav"><i>Рост продаж</i><i>Товары и цены</i><i>Поставки и заказы</i></div>
+      </div>
+      <div class="scr-body">
+        <div class="scr-sub">справа сверху должно быть написано</div>
+        <div class="tile"><b>ООО «ДЗЕН»</b></div>
+      </div>
+    </div>
+    <p class="screen-cap"><b>Проверь:</b> вверху справа стоит ООО «ДЗЕН».</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="step">
+    <div class="num">2</div>
+    <h1>Собрать заказ FBS</h1>
+    <p class="lead">На главной странице пролистай вниз до блока <b>«Задачи по магазину»</b>. Нажми плитку.</p>
+    <div class="screen">
+      <div class="scr-body">
+        <div class="scr-h">Задачи по магазину</div>
+        <div style="display:flex;flex-direction:column;gap:.35rem">
+          <div class="tile">Ответить на отзывы <u>0</u></div>
+          <div class="tile hit hit-room" data-tip="нажми сюда">Собрать заказ (FBS) <u>3</u></div>
+          <div class="tile">Ответить на вопросы <u>0</u></div>
+        </div>
+      </div>
+    </div>
+    <p class="screen-cap">Цифра справа — сколько заказов ждёт.</p>
+  </section>
+
+  <!-- 3 -->
+  <section class="step">
+    <div class="num">3</div>
+    <h1>Вкладка «На сборке»</h1>
+    <p class="lead">Откроется страница <b>«Заказы»</b>. Сверху ряд вкладок. Нажми <b>«На сборке»</b>.</p>
+    <div class="screen">
+      <div class="scr-body">
+        <div class="scr-h">Заказы</div>
+        <div class="tabs">
+          <em>Новые <u>0</u></em>
+          <em class="hit hit-room" data-tip="нажми сюда" style="color:var(--scr-ink);font-weight:600">На сборке <u>5</u></em>
+          <em>В доставке <u>0</u></em>
+          <em>Завершённые</em>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="step">
+    <div class="num">4</div>
+    <h1>Открой поставку</h1>
+    <p class="lead">Внизу список поставок. Нажми на стрелку <b>→</b> справа от нужной.</p>
+    <div class="screen">
+      <div class="scr-body">
+        <div class="row">
+          <div>
+            <div class="t">Поставка от 28.08.2026</div>
+            <div class="s">WB-GI-270488105 · 3 заказа</div>
+          </div>
+          <span class="chip">Сборка заказов</span>
+          <div class="arrow hit hit-room" data-tip="нажми">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="screen-cap">Сбоку выедет окно — там нажми <b>«Перейти к поставке»</b>.</p>
+    <div class="stop">
+      <div class="w">Стоп</div>
+      <p>В том окне есть кнопка <b>«Передать в доставку»</b>. Её сейчас <b>не трогай</b> — она в самом конце.</p>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="step">
+    <div class="num">5</div>
+    <h1>Распечатай стикеры</h1>
+    <p class="lead">В поставке есть ряд серых кнопок. Нажми <b>«Распечатать стикеры»</b>.</p>
+    <div class="screen">
+      <div class="scr-body">
+        <div class="btnrow">
+          <span class="wbtn">Лист подбора</span>
+          <span class="wbtn hit hit-room" data-tip="нажми сюда">Распечатать стикеры</span>
+          <span class="wbtn">Указать маркировку</span>
+        </div>
+      </div>
+    </div>
+    <p class="screen-cap">Откроется окно. Галочка стоит на <b>«Стикер WB»</b> — так и надо.</p>
+    <div class="screen">
+      <div class="scr-body">
+        <div class="scr-h">Распечатать стикеры</div>
+        <div class="tile" style="margin-bottom:.4rem">Стикер WB <u>обязательно</u></div>
+        <span class="wbtn solid hit hit-room" data-tip="потом сюда">Распечатать</span>
+      </div>
+    </div>
+    <p>Печатай <b>два экземпляра</b>: один клей на банку, второй на коробку.</p>
+  </section>
+
+  <!-- 6 -->
+  <section class="step">
+    <div class="num">6</div>
+    <h1>Указать маркировку</h1>
+    <p class="lead">Тот же ряд кнопок. Нажми <b>«Указать маркировку»</b>, потом <b>«Добавить КИЗ»</b>.</p>
+    <div class="screen">
+      <div class="scr-body">
+        <div class="btnrow">
+          <span class="wbtn">Лист подбора</span>
+          <span class="wbtn">Распечатать стикеры</span>
+          <span class="wbtn hit" data-tip="1 · нажми">Указать маркировку</span>
+        </div>
+        <div class="menu" style="margin-top:2.2rem">
+          <div class="hit" data-tip="2 · нажми" style="display:inline-block;width:100%">Добавить КИЗ</div>
+          <div style="color:var(--scr-soft);margin-top:1.6rem">Добавить ДТ</div>
+        </div>
+      </div>
+    </div>
+    <p class="screen-cap"><b>ДТ не трогай.</b> Нужен только КИЗ.</p>
+  </section>
+
+  <!-- 7 -->
+  <section class="step">
+    <div class="num">7</div>
+    <h1>Сканируй КИЗ</h1>
+    <p class="lead">Откроется список заказов. У каждого заказа — <b>своё пустое поле</b>.</p>
+    <ul class="plain">
+      <li>Встань курсором в поле</li>
+      <li>Отсканируй КИЗ с упаковки — код появится сам</li>
+      <li>Так по каждой строке</li>
+    </ul>
+    <div class="screen">
+      <div class="scr-body">
+        <table class="kiz">
+          <tr><th>Заказ</th><th>Товар</th><th>КИЗ</th></tr>
+          <tr>
+            <td>5599512920</td>
+            <td>Лимонад DZEN манго-маракуйя<div class="art">Арт. DZEN-MNG-<b>06</b></div></td>
+            <td><div class="field hit hit-room" data-tip="сюда сканируй">пусто</div></td>
+          </tr>
+          <tr>
+            <td>5600860933</td>
+            <td>Лимонад DZEN манго-маракуйя<div class="art">Арт. DZEN-MNG-<b>06</b></div></td>
+            <td><div class="field">пусто</div></td>
+          </tr>
+        </table>
+      </div>
+    </div>
+    <div class="stop">
+      <div class="w">Стоп</div>
+      <p>КИЗ <b>один на упаковку</b>, а не на каждую банку. В артикуле в конце стоит <b>06</b> или <b>12</b> — столько банок в упаковке. Берёшь упаковку — смотри, чтобы цифра совпала со строкой.</p>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="step">
+    <div class="num">8</div>
+    <h1>Сохрани</h1>
+    <p class="lead">Когда все поля заполнены — нажми <b>«Сохранить»</b> вверху справа.</p>
+    <div class="screen">
+      <div class="scr-body">
+        <div class="head-save">
+          <div class="scr-h" style="margin:0">КИЗ</div>
+          <span class="wbtn solid hit hit-room" data-tip="нажми сюда">Сохранить</span>
+        </div>
+        <div class="scr-sub">Контрольный идентификационный знак «Честного знака»</div>
+      </div>
+    </div>
+    <div class="stop">
+      <div class="w">Стоп</div>
+      <p>Закроешь окно крестиком — коды <b>пропадут</b>. Сначала «Сохранить».</p>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section class="step">
+    <div class="num">9</div>
+    <h1>Дождись зелёного</h1>
+    <p class="lead">Коды проверяются не сразу. Подожди, пока <b>все КИЗы станут зелёными</b>.</p>
+    <div class="screen">
+      <div class="scr-body">
+        <table class="kiz">
+          <tr>
+            <td>5599512920</td>
+            <td>DZEN-MNG-06</td>
+            <td><div class="field green">✓ принят</div></td>
+          </tr>
+          <tr>
+            <td>5600860933</td>
+            <td>DZEN-MNG-06</td>
+            <td><div class="field green">✓ принят</div></td>
+          </tr>
+        </table>
+      </div>
+    </div>
+    <p>Зелёный — код принят. Всё хорошо.</p>
+    <div class="stop">
+      <div class="w">Стоп</div>
+      <p>Красный код или ошибка — <b>не уходи и не отправляй коробку</b>. Звони.</p>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="step">
+    <div class="num">10</div>
+    <h1>Нажми «Дальше»</h1>
+    <p class="lead">Справа есть блок <b>«Этапы сборки»</b>. Под ним фиолетовая кнопка.</p>
+    <div class="screen">
+      <div class="scr-body">
+        <div class="scr-h">Этапы сборки</div>
+        <div style="display:flex;flex-direction:column;gap:.3rem;margin-bottom:.6rem">
+          <div class="tile">Соберите заказы</div>
+          <div class="tile" style="color:var(--scr-soft)">Создайте грузоместа</div>
+          <div class="tile" style="color:var(--scr-soft)">Передайте в доставку</div>
+        </div>
+        <span class="wbtn solid hit hit-room" data-tip="нажми сюда">Дальше →</span>
+      </div>
+    </div>
+    <p class="screen-cap">Потом нажми <b>«Продолжить»</b>.</p>
+  </section>
+
+  <!-- 11 -->
+  <section class="step">
+    <div class="num">11</div>
+    <h1>Создай грузоместо</h1>
+    <p class="lead">Грузоместо — это твоя коробка. Её надо завести в системе.</p>
+    <ul class="plain">
+      <li>Нажми <b>плюсик</b></li>
+      <li>Поставь <b>1</b></li>
+      <li>Нажми <b>«Создать»</b></li>
+    </ul>
+    <div class="screen">
+      <div class="scr-body">
+        <div class="scr-h">Грузоместа</div>
+        <div style="display:flex;gap:.5rem;align-items:center;margin-bottom:.7rem">
+          <span class="wbtn hit" data-tip="1 · плюс" style="font-size:1rem;padding:.25rem .6rem">＋</span>
+          <div class="field" style="min-width:3rem;justify-content:center;color:var(--scr-ink);font-weight:700">1</div>
+          <span class="scr-sub" style="margin:0">коробка — одна единичка</span>
+        </div>
+        <span class="wbtn solid hit hit-room" data-tip="2 · создать" style="margin-top:1.4rem;display:inline-block">Создать</span>
+      </div>
+    </div>
+    <p class="screen-cap">Одна коробка — <b>одна единичка</b>. Не больше.</p>
+  </section>
+
+  <!-- 12 -->
+  <section class="step">
+    <div class="num">12</div>
+    <h1>Распечатай QR грузоместа</h1>
+    <p class="lead">Нажми <b>«Распечатать QR-код грузоместа»</b> и наклей его на коробку.</p>
+    <div class="screen">
+      <div class="scr-body">
+        <span class="wbtn hit hit-room" data-tip="нажми сюда">Распечатать QR-код грузоместа</span>
+      </div>
+    </div>
+    <div class="stop">
+      <div class="w">Часто</div>
+      <p>Иногда пишет <b>«Не удалось»</b>, хотя на самом деле всё ушло на печать. Не жми второй раз. <b>Обнови страницу</b> и посмотри снова.</p>
+    </div>
+    <p class="screen-cap"><b>Обновить страницу</b> — это кнопка-кружок ↻ вверху браузера, слева от адреса. Или клавиша F5.</p>
+  </section>
+
+  <!-- 13 -->
+  <section class="step">
+    <div class="num">13</div>
+    <h1>Передай в доставку</h1>
+    <p class="lead">Последняя кнопка. Нажимай, только когда коробка <b>собрана, заклеена и подписана</b>.</p>
+    <div class="screen">
+      <div class="scr-body">
+        <span class="wbtn solid hit hit-room" data-tip="нажми сюда">Передать в доставку</span>
+      </div>
+    </div>
+    <p class="screen-cap">Выскочит окно — там <b>ещё раз</b> нажми «Передать в доставку».</p>
+    <div class="screen">
+      <div class="scr-body">
+        <div class="scr-h">Передать в доставку?</div>
+        <span class="wbtn solid hit hit-room" data-tip="нажми второй раз">Передать в доставку</span>
+      </div>
+    </div>
+    <div class="stop">
+      <div class="w">Стоп</div>
+      <p>После этой кнопки поставку <b>уже не изменить</b>. Проверь: стикеры наклеены, КИЗы зелёные, QR на коробке.</p>
+    </div>
+  </section>
+
+  <!-- 14 -->
+  <section class="step">
+    <div class="num">14</div>
+    <h1>Вкладка «В доставке»</h1>
+    <p class="lead">Поставка уехала из «На сборке» и появилась во вкладке <b>«В доставке»</b>. Открой её.</p>
+    <div class="screen">
+      <div class="scr-body">
+        <div class="scr-h">Заказы</div>
+        <div class="tabs" style="margin-bottom:.7rem">
+          <em>Новые <u>0</u></em>
+          <em>На сборке <u>4</u></em>
+          <em class="hit hit-room" data-tip="1 · сюда" style="color:var(--scr-ink);font-weight:600">В доставке <u>1</u></em>
+        </div>
+        <div class="row">
+          <div>
+            <div class="t">Поставка от 28.08.2026</div>
+            <div class="s">WB-GI-270488105</div>
+          </div>
+          <div class="arrow hit hit-room" data-tip="2 · открой">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15 -->
+  <section class="step">
+    <div class="num">15</div>
+    <h1>Распечатай QR поставки</h1>
+    <p class="lead">Внутри поставки нажми <b>«Распечатать QR-код поставки»</b>.</p>
+    <div class="screen">
+      <div class="scr-body">
+        <span class="wbtn hit hit-room" data-tip="нажми сюда">Распечатать QR-код поставки</span>
+      </div>
+    </div>
+    <p>Этот лист покажешь на пункте приёма — по нему примут коробку.</p>
+    <div class="stop">
+      <div class="w">Не путай</div>
+      <p><b>QR грузоместа</b> клеили на коробку. <b>QR поставки</b> — это бумага с собой, её не клеим.</p>
+    </div>
+  </section>
+
+  <!-- финал -->
+  <section class="step final">
+    <div class="tick" aria-hidden="true">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
+    </div>
+    <h1>Готово</h1>
+    <p class="lead">В кабинете всё сделано.</p>
+    <p>Бери коробку и лист с QR-кодом поставки — и вези в пункт приёма.</p>
+    <div class="call">
+      <div class="lbl">Если что-то непонятно — звони</div>
+      <div class="who"><span class="fill">имя старшего</span></div>
+      <div class="num2"><span class="fill">телефон</span></div>
+    </div>
+    <p style="margin-top:1.2rem;color:var(--ink-soft);font-size:1.05rem">Лучше позвонить и спросить, чем отправить неправильно.</p>
+    <button class="toc-btn" id="openToc">Все шаги списком</button>
+  </section>
+
+</main>
+
+<div class="actions">
+  <div class="wrap">
+    <button class="back" id="back" aria-label="Назад">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>
+    </button>
+    <button class="next" id="next">Готово — дальше</button>
+  </div>
+</div>
+
+<dialog id="toc">
+  <div class="toc">
+    <h2>Все шаги</h2>
+    <ol id="tocList"></ol>
+    <button class="close" id="closeToc">Закрыть</button>
+  </div>
+</dialog>
+
+<script>
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
+  var titles = steps.map(function(s){ return s.querySelector('h1').textContent; });
+  var total = steps.length - 1;
+  var bar = document.getElementById('bar');
+  var counter = document.getElementById('counter');
+  var nextBtn = document.getElementById('next');
+  var backBtn = document.getElementById('back');
+  var i = 0;
+
+  for (var k = 0; k < total; k++) bar.appendChild(document.createElement('i'));
+  var cells = bar.querySelectorAll('i');
+
+  function save(){ try { localStorage.setItem('dzen-step', String(i)); } catch(e){} }
+  function load(){ try { var v = parseInt(localStorage.getItem('dzen-step'), 10); if (v >= 0 && v < steps.length) i = v; } catch(e){} }
+
+  function show(n){
+    i = Math.max(0, Math.min(steps.length - 1, n));
+    steps.forEach(function(s, idx){ s.classList.toggle('on', idx === i); });
+    for (var c = 0; c < cells.length; c++) cells[c].classList.toggle('done', c <= i);
+    var last = i === steps.length - 1;
+    counter.textContent = last ? 'Готово' : 'Шаг ' + (i + 1) + ' из ' + total;
+    nextBtn.textContent = last ? 'Начать сначала' : 'Готово — дальше';
+    backBtn.style.visibility = i === 0 ? 'hidden' : 'visible';
+    window.scrollTo(0, 0);
+    save();
+  }
+
+  nextBtn.addEventListener('click', function(){ show(i === steps.length - 1 ? 0 : i + 1); });
+  backBtn.addEventListener('click', function(){ show(i - 1); });
+
+  var dlg = document.getElementById('toc');
+  var list = document.getElementById('tocList');
+  titles.slice(0, total).forEach(function(t, idx){
+    var li = document.createElement('li');
+    var b = document.createElement('button');
+    b.innerHTML = '<span>' + (idx + 1) + '</span>';
+    b.appendChild(document.createTextNode(t));
+    b.addEventListener('click', function(){ dlg.close(); show(idx); });
+    li.appendChild(b);
+    list.appendChild(li);
+  });
+  document.getElementById('openToc').addEventListener('click', function(){ dlg.showModal(); });
+  document.getElementById('closeToc').addEventListener('click', function(){ dlg.close(); });
+
+  load();
+  show(i);
+</script>
